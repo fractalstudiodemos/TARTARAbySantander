@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TARTARA By Santander | Demo Mobile Video</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        /* --- PALETA DE COLORES OSCURECIDA --- */
+        :root {
+            --beige: #E6DCCF;      /* Beige más oscuro/arena */
+            --dorado: #B8860B;     /* Dorado oscuro / Dark Goldenrod */
+            --cafe: #2B1B17;       /* Café muy oscuro / casi negro */
+            --cafe-medio: #4A3B32; /* Para textos secundarios */
+            --verde-oscuro: #1B4D25; /* Toques de verde */
+        }
+
+        /* --- ESTILOS GENERALES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat Alternates', sans-serif;
+        }
+
+        body {
+            background-color: var(--beige);
+            color: var(--cafe);
+            max-width: 500px;
+            margin: 0 auto;
+            padding-bottom: 90px;
+        }
+
+        /* --- HEADER (FLOTANTE SOBRE EL VIDEO) --- */
+        header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.6), transparent);
+        }
+
+        .logo-container img {
+            height: 50px;
+            display: block;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+        }
+
+        .header-icons {
+            color: white;
+            font-size: 1.3rem;
+            display: flex;
+            gap: 20px;
+        }
+
+        /* --- HERO SECTION FULL SCREEN --- */
+        .hero {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .video-background {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: 0;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(43, 27, 23, 0.4);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            padding: 0 30px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .hero-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            line-height: 1.3;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
+        }
+
+        /* BOTÓN GRANDE CENTRAL */
+        .btn-main {
+            background-color: var(--dorado);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-main:active {
+            transform: scale(0.95);
+            background-color: #9A7009;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            color: white;
+            z-index: 2;
+            animation: bounce 2s infinite;
+            font-size: 1.5rem;
+            opacity: 0.8;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+
+        /* --- CONTENIDO AL SCROLLEAR --- */
+        .content-section {
+            background-color: var(--beige);
+            position: relative;
+            z-index: 5;
+            padding-top: 30px;
+            border-radius: 20px 20px 0 0;
+            margin-top: -20px;
+        }
+
+        /* SELECTOR ACTUALIZADO: Opción 2 (Mixta) */
+        .order-selector {
+            display: flex;
+            background: white;
+            margin: 0 20px 25px 20px;
+            border-radius: 50px;
+            padding: 5px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .btn-toggle {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            background: transparent;
+            color: var(--cafe-medio);
+            text-transform: uppercase;
+        }
+
+        .btn-toggle.active {
+            background-color: var(--dorado);
+            color: white;
+        }
+
+        .intro-text {
+            text-align: center;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--verde-oscuro);
+            margin-bottom: 30px;
+            padding: 0 30px;
+            font-style: italic;
+        }
+
+        /* Menú Grid */
+        .menu-header {
+            padding: 0 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .menu-header h2 {
+            font-size: 1.4rem;
+            color: var(--cafe);
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .grid-menu {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border-bottom: 4px solid var(--dorado);
+        }
+
+        .card img {
+            width: 100%;
+            height: 130px;
+            object-fit: cover;
+        }
+
+        .card-info {
+            padding: 15px 10px;
+            text-align: center;
+        }
+
+        .card-info h3 {
+            font-size: 0.8rem;
+            color: var(--cafe);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Botón WhatsApp */
+        .wa-float {
+            position: fixed;
+            bottom: 85px;
+            right: 20px;
+            background-color: #25d366;
+            color: white;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 999;
+            text-decoration: none;
+        }
+
+        /* Navbar Inferior */
+        nav.bottom-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0;
+            border-top: 1px solid #dcdcdc;
+            z-index: 1000;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.65rem;
+            color: #999;
+            text-decoration: none;
+            gap: 5px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .nav-item.active {
+            color: var(--dorado);
+            font-weight: 800;
+        }
+
+        .nav-item i {
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="https://media.discordapp.net/attachments/1461594379855859752/1466586221374607360/image.png?ex=697d485b&is=697bf6db&hm=0628e3f499e0af978c47727b87783377e5726007ce4bd9be52b74fe3a9ce4a2a&=&format=webp&quality=lossless" alt="Logo Tartara">
+        </div>
+        <div class="header-icons">
+            <i class="fas fa-search"></i>
+            <i class="fas fa-shopping-bag"></i>
+        </div>
+    </header>
+
+    <section class="hero">
+        <video class="video-background" autoplay muted loop playsinline>
+            <source src="video.mp4" type="video/mp4">
+            Tu navegador no soporta videos HTML5.
+        </video>
+        
+        <div class="video-overlay"></div>
+
+        <div class="hero-content">
+            <h1 class="hero-title">La mejor comida rápida de Santander, ahora en BOGOTÁ</h1>
+            
+            <button class="btn-main">
+                Pedir Domicilio
+            </button>
+        </div>
+
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <div class="content-section">
+        
+        <p class="intro-text">
+            "Buena música, buena comida y la mejor energía"
+        </p>
+
+        <div class="order-selector">
+            <button class="btn-toggle active">Pedir ahora</button>
+            <button class="btn-toggle">Reservar Mesa</button>
+        </div>
+
+        <div class="menu-header">
+            <i class="fas fa-star" style="color: var(--dorado);"></i>
+            <h2>Nuestro Menú</h2>
+        </div>
+
+        <div class="grid-menu">
+            <div class="card">
+                <img src="https://media.discordapp.net/attachments/1461594379855859752/1466584123152924692/image.png?ex=697d4666&is=697bf4e6&hm=4017a721462abed4c2faebefd69401de927e963b33974112ab52c327158ef4da&=&format=webp&quality=lossless" alt="Hamburguesa">
+                <div class="card-info">
+                    <h3>Tartara Calle La Jeta</h3>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://cdn.discordapp.com/attachments/1461594379855859752/1466590987051860042/b894ea0f-2540-4d66-b917-a78e1b29ef15.png?ex=697d4ccb&is=697bfb4b&hm=d56284b465b3aaf37bdbd672520b4ed4f46a6dd0d31a72342a32d394f02a7fc7&" alt="Perro">
+                <div class="card-info">
+                    <h3>Perro Berraco</h3>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://media.discordapp.net/attachments/1461594379855859752/1466585247033458728/image.png?ex=697d4772&is=697bf5f2&hm=497797d555c16924bc00f8ab0d2c253e9f3b2c5e9fc756c96c45bac3c1ed5709&=&format=webp&quality=lossless" alt="Mazorcada">
+                <div class="card-info">
+                    <h3>Mazorcada Tartara</h3>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://media.discordapp.net/attachments/1461594379855859752/1466589958490820639/image.png?ex=697d4bd6&is=697bfa56&hm=ca94737e0ae1a1f753fd8c2142b18a9c00515e30b80c6ed100af41f458f5c73c&=&format=webp&quality=lossless" alt="Papas">
+                <div class="card-info">
+                    <h3>Papas Taitas</h3>
+                </div>
+            </div>
+
+            <div class="card" style="grid-column: span 2;">
+                <img src="https://media.discordapp.net/attachments/1461594379855859752/1466585816276013107/image.png?ex=697d47fa&is=697bf67a&hm=aed337e2d53fae08e33760aa7c58a54636f82804b4969243e98f8629a0288a3d&=&format=webp&quality=lossless" alt="Cocteles">
+                <div class="card-info">
+                    <h3>Cocteles Premium</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a href="#" class="wa-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item active">
+            <i class="fas fa-home"></i>
+            <span>Inicio</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-utensils"></i>
+            <span>Menú</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-calendar-alt"></i>
+            <span>Reserva</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-user"></i>
+            <span>Perfil</span>
+        </a>
+    </nav>
+
+</body>
+</html>
